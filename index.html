@@ -1,0 +1,646 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Binsar Farms - Product Catalog</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            padding: 40px;
+            text-align: center;
+            color: white;
+        }
+
+        .logo-container {
+            margin-bottom: 20px;
+        }
+
+        .logo {
+            width: 120px;
+            height: auto;
+            filter: brightness(0) invert(1);
+        }
+
+        .company-name {
+            font-size: 48px;
+            font-weight: bold;
+            letter-spacing: 2px;
+            margin-top: 15px;
+            text-transform: uppercase;
+        }
+
+        .subtitle {
+            font-size: 18px;
+            opacity: 0.9;
+            margin-top: 10px;
+        }
+
+        .content {
+            padding: 40px;
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(500px, 1fr));
+            gap: 30px;
+        }
+
+        .product-card {
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            overflow: hidden;
+            display: flex;
+            transition: all 0.3s ease;
+            border: 2px solid #f0f0f0;
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+        }
+
+        .product-image {
+            width: 280px;
+            height: 280px;
+            object-fit: cover;
+            background: #f5f5f5;
+            flex-shrink: 0;
+        }
+
+        .product-details {
+            padding: 30px;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .product-name {
+            font-size: 22px;
+            font-weight: 700;
+            color: #1e3c72;
+            margin-bottom: 15px;
+            line-height: 1.3;
+        }
+
+        .product-rating {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 15px;
+        }
+
+        .stars {
+            color: #ffc107;
+            font-size: 16px;
+        }
+
+        .rating-count {
+            color: #666;
+            font-size: 14px;
+        }
+
+        .product-weight {
+            font-size: 18px;
+            color: #555;
+            margin-bottom: 20px;
+            font-weight: 500;
+        }
+
+        .price-container {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .current-price {
+            font-size: 32px;
+            font-weight: bold;
+            color: #27ae60;
+        }
+
+        .mrp-price {
+            font-size: 20px;
+            color: #999;
+            text-decoration: line-through;
+        }
+
+        .discount-badge {
+            background: #27ae60;
+            color: white;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .available-label {
+            font-size: 14px;
+            color: #666;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        @media (max-width: 1200px) {
+            .products-grid {
+                grid-template-columns: repeat(auto-fill, minmax(450px, 1fr));
+            }
+        }
+
+        @media (max-width: 768px) {
+            .company-name {
+                font-size: 32px;
+            }
+
+            .content {
+                padding: 20px;
+            }
+
+            .products-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .product-card {
+                flex-direction: column;
+            }
+
+            .product-image {
+                width: 100%;
+                height: 250px;
+            }
+
+            .product-details {
+                padding: 20px;
+            }
+
+            .product-name {
+                font-size: 18px;
+            }
+
+            .current-price {
+                font-size: 26px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="logo-container">
+                <img src="images/binsar-logo.png" alt="Binsar Farms Logo" class="logo">
+            </div>
+            <h1 class="company-name">Binsar Farms</h1>
+            <p class="subtitle">Fresh From Farm to Your Table</p>
+        </div>
+
+        <div class="content">
+            <div class="products-grid">
+                <!-- Product 1 -->
+                <div class="product-card">
+                    <img src="images/cow milk- 1ltr.png" alt="Cow Milk" class="product-image">
+                    <div class="product-details">
+                        <h2 class="product-name">Cow Milk - Bottle</h2>
+                        <div class="product-rating">
+                            <span class="stars">★★★★★</span>
+                            <span class="rating-count">(4.8)</span>
+                        </div>
+                        <p class="available-label">Available Size</p>
+                        <p class="product-weight">1 ltr</p>
+                        <div class="price-container">
+                            <span class="current-price">₹82</span>
+                            <span class="mrp-price">₹84</span>
+                            <span class="discount-badge">2% OFF</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 2 -->
+                <div class="product-card">
+                    <img src="images/A2Milk_7451sq.jpg" alt="A2 Cow Milk" class="product-image">
+                    <div class="product-details">
+                        <h2 class="product-name">A2 Cow Milk - Bottle</h2>
+                        <div class="product-rating">
+                            <span class="stars">★★★★★</span>
+                            <span class="rating-count">(4.9)</span>
+                        </div>
+                        <p class="available-label">Available Size</p>
+                        <p class="product-weight">1 ltr</p>
+                        <div class="price-container">
+                            <span class="current-price">₹99</span>
+                            <span class="mrp-price">₹114</span>
+                            <span class="discount-badge">13% OFF</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 3 -->
+                <div class="product-card">
+                    <img src="images/A2Thumbnail.jpg" alt="A2 Cow Milk Pouch" class="product-image">
+                    <div class="product-details">
+                        <h2 class="product-name">A2 Cow Milk Pouch</h2>
+                        <div class="product-rating">
+                            <span class="stars">★★★★☆</span>
+                            <span class="rating-count">(4.7)</span>
+                        </div>
+                        <p class="available-label">Available Size</p>
+                        <p class="product-weight">500ml</p>
+                        <div class="price-container">
+                            <span class="current-price">₹49.5</span>
+                            <span class="mrp-price">₹57</span>
+                            <span class="discount-badge">13% OFF</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 4 -->
+                <div class="product-card">
+                    <img src="images/cow milk.png" alt="Cow Milk Pouch" class="product-image">
+                    <div class="product-details">
+                        <h2 class="product-name">Cow Milk - Pouch</h2>
+                        <div class="product-rating">
+                            <span class="stars">★★★★☆</span>
+                            <span class="rating-count">(4.6)</span>
+                        </div>
+                        <p class="available-label">Available Size</p>
+                        <p class="product-weight">500 ML</p>
+                        <div class="price-container">
+                            <span class="current-price">₹40.5</span>
+                            <span class="mrp-price">₹42</span>
+                            <span class="discount-badge">4% OFF</span>
+                        </div>
+                    </div>
+                </div>
+
+                
+
+                <!-- Product 5 -->
+                <div class="product-card">
+                    <img src="images/buffalo milk.png" alt="Buffalo Milk" class="product-image">
+                    <div class="product-details">
+                        <h2 class="product-name">Buffalo A2 Milk - Pouch</h2>
+                        <div class="product-rating">
+                            <span class="stars">★★★★☆</span>
+                            <span class="rating-count">(4.5)</span>
+                        </div>
+                        <p class="available-label">Available Size</p>
+                        <p class="product-weight">500 ml</p>
+                        <div class="price-container">
+                            <span class="current-price">₹45.5</span>
+                            <span class="mrp-price">₹47</span>
+                            <span class="discount-badge">3% OFF</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 6 -->
+                <div class="product-card">
+                    <img src="images/CowGhee1L.jpg" alt="Pure Cow Ghee" class="product-image">
+                    <div class="product-details">
+                        <h2 class="product-name">Pure Cow Ghee</h2>
+                        <div class="product-rating">
+                            <span class="stars">★★★★★</span>
+                            <span class="rating-count">(5.0)</span>
+                        </div>
+                        <p class="available-label">Available Size</p>
+                        <p class="product-weight">1 ltr</p>
+                        <div class="price-container">
+                            <span class="current-price">₹970</span>
+                            <span class="mrp-price">₹1050</span>
+                            <span class="discount-badge">8% OFF</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 7 -->
+                <div class="product-card">
+                    <img src="images/CowGhee0.5L.jpg" alt="Pure Cow Ghee" class="product-image">
+                    <div class="product-details">
+                        <h2 class="product-name">Pure Cow Ghee</h2>
+                        <div class="product-rating">
+                            <span class="stars">★★★★★</span>
+                            <span class="rating-count">(4.9)</span>
+                        </div>
+                        <p class="available-label">Available Size</p>
+                        <p class="product-weight">500 ml</p>
+                        <div class="price-container">
+                            <span class="current-price">₹499</span>
+                            <span class="mrp-price">₹550</span>
+                            <span class="discount-badge">9% OFF</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 8 -->
+                <div class="product-card">
+                    <img src="images/BuffGheeIMG_7378.jpg" alt="Pure Buffalo Ghee" class="product-image">
+                    <div class="product-details">
+                        <h2 class="product-name">Pure Buffalo Ghee</h2>
+                        <div class="product-rating">
+                            <span class="stars">★★★★★</span>
+                            <span class="rating-count">(4.8)</span>
+                        </div>
+                        <p class="available-label">Available Size</p>
+                        <p class="product-weight">500 ml</p>
+                        <div class="price-container">
+                            <span class="current-price">₹499</span>
+                            <span class="mrp-price">₹550</span>
+                            <span class="discount-badge">9% OFF</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 9 -->
+                <div class="product-card">
+                    <img src="images/BuffGhee1LIMG_7378.jpg" alt="Pure Buffalo Ghee" class="product-image">
+                    <div class="product-details">
+                        <h2 class="product-name">Pure Buffalo Ghee</h2>
+                        <div class="product-rating">
+                            <span class="stars">★★★★★</span>
+                            <span class="rating-count">(4.9)</span>
+                        </div>
+                        <p class="available-label">Available Size</p>
+                        <p class="product-weight">1 ltr</p>
+                        <div class="price-container">
+                            <span class="current-price">₹970</span>
+                            <span class="mrp-price">₹1050</span>
+                            <span class="discount-badge">8% OFF</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 10 -->
+                <div class="product-card">
+                    <img src="images/IMG_7586.sq.jpg" alt="Artisan Butter" class="product-image">
+                    <div class="product-details">
+                        <h2 class="product-name">Artisan Butter (Cow Milk, Unsalted)</h2>
+                        <div class="product-rating">
+                            <span class="stars">★★★★★</span>
+                            <span class="rating-count">(4.8)</span>
+                        </div>
+                        <p class="available-label">Available Size</p>
+                        <p class="product-weight">400 g</p>
+                        <div class="price-container">
+                            <span class="current-price">₹350</span>
+                            <span class="mrp-price">₹375</span>
+                            <span class="discount-badge">7% OFF</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 11 -->
+                <div class="product-card">
+                    <img src="images/ChilligarlicButter_7586.jpg" alt="Chilli-Garlic Butter" class="product-image">
+                    <div class="product-details">
+                        <h2 class="product-name">Chilli-Garlic Butter</h2>
+                        <div class="product-rating">
+                            <span class="stars">★★★★★</span>
+                            <span class="rating-count">(4.7)</span>
+                        </div>
+                        <p class="available-label">Available Size</p>
+                        <p class="product-weight">400 g</p>
+                        <div class="price-container">
+                            <span class="current-price">₹350</span>
+                            <span class="mrp-price">₹375</span>
+                            <span class="discount-badge">7% OFF</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 12 -->
+                <div class="product-card">
+                    <img src="images/BinsarSeptSocial-32.jpg" alt="GP Combo" class="product-image">
+                    <div class="product-details">
+                        <h2 class="product-name">GP (Ghee + Paneer)</h2>
+                        <div class="product-rating">
+                            <span class="stars">★★★★★</span>
+                            <span class="rating-count">(4.9)</span>
+                        </div>
+                        <p class="available-label">Available Size</p>
+                        <p class="product-weight">1 Piece(s)</p>
+                        <div class="price-container">
+                            <span class="current-price">₹999</span>
+                            <span class="mrp-price">₹1170</span>
+                            <span class="discount-badge">15% OFF</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 13 -->
+                <div class="product-card">
+                    <img src="images/IMG_7652sq.jpg" alt="Diced Pizza Cheese" class="product-image">
+                    <div class="product-details">
+                        <h2 class="product-name">Diced Pizza Cheese</h2>
+                        <div class="product-rating">
+                            <span class="stars">★★★★☆</span>
+                            <span class="rating-count">(4.6)</span>
+                        </div>
+                        <p class="available-label">Available Size</p>
+                        <p class="product-weight">250 g</p>
+                        <div class="price-container">
+                            <span class="current-price">₹235</span>
+                            <span class="mrp-price">₹270</span>
+                            <span class="discount-badge">13% OFF</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 14 -->
+                <div class="product-card">
+                    <img src="images/BinsarSeptSocial-28.jpg" alt="Ghee Butter Combo" class="product-image">
+                    <div class="product-details">
+                        <h2 class="product-name">Ghee Butter Combo (GGB)</h2>
+                        <div class="product-rating">
+                            <span class="stars">★★★★★</span>
+                            <span class="rating-count">(5.0)</span>
+                        </div>
+                        <p class="available-label">Available Size</p>
+                        <p class="product-weight">1 Piece(s)</p>
+                        <div class="price-container">
+                            <span class="current-price">₹2090</span>
+                            <span class="mrp-price">₹2475</span>
+                            <span class="discount-badge">16% OFF</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 15 -->
+                <div class="product-card">
+                    <img src="images/BinsarSeptSocial-29.jpg" alt="Ghee Butter Milk" class="product-image">
+                    <div class="product-details">
+                        <h2 class="product-name">Ghee Butter Milk (1/2kg Ghee+Butter milk)</h2>
+                        <div class="product-rating">
+                            <span class="stars">★★★★★</span>
+                            <span class="rating-count">(4.8)</span>
+                        </div>
+                        <p class="available-label">Available Size</p>
+                        <p class="product-weight">1 Piece(s)</p>
+                        <div class="price-container">
+                            <span class="current-price">₹510</span>
+                            <span class="mrp-price">₹600</span>
+                            <span class="discount-badge">15% OFF</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 16 -->
+                <div class="product-card">
+                    <img src="images/southindian.png" alt="South-Indian Buttermilk" class="product-image">
+                    <div class="product-details">
+                        <h2 class="product-name">South-Indian Buttermilk</h2>
+                        <div class="product-rating">
+                            <span class="stars">★★★★☆</span>
+                            <span class="rating-count">(4.5)</span>
+                        </div>
+                        <p class="available-label">Available Size</p>
+                        <p class="product-weight">300 ml</p>
+                        <div class="price-container">
+                            <span class="current-price">₹40</span>
+                            <span class="mrp-price">₹50</span>
+                            <span class="discount-badge">20% OFF</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 17 -->
+                <div class="product-card">
+                    <img src="images/DSC00505.jpg" alt="Artisan Curd" class="product-image">
+                    <div class="product-details">
+                        <h2 class="product-name">Artisan Curd</h2>
+                        <div class="product-rating">
+                            <span class="stars">★★★★☆</span>
+                            <span class="rating-count">(4.7)</span>
+                        </div>
+                        <p class="available-label">Available Size</p>
+                        <p class="product-weight">200 g</p>
+                        <div class="price-container">
+                            <span class="current-price">₹40</span>
+                            <span class="mrp-price">₹50</span>
+                            <span class="discount-badge">20% OFF</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 18 -->
+                <div class="product-card">
+                    <img src="images/DSC00482sq.jpg" alt="Farm Fresh Paneer" class="product-image">
+                    <div class="product-details">
+                        <h2 class="product-name">Farm Fresh Paneer (Cow Milk)</h2>
+                        <div class="product-rating">
+                            <span class="stars">★★★★★</span>
+                            <span class="rating-count">(4.9)</span>
+                        </div>
+                        <p class="available-label">Available Size</p>
+                        <p class="product-weight">200 g</p>
+                        <div class="price-container">
+                            <span class="current-price">₹105</span>
+                            <span class="mrp-price">₹120</span>
+                            <span class="discount-badge">13% OFF</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 19 -->
+                <div class="product-card">
+                    <img src="images/BinsarSeptSocial-33.jpg" alt="Paneer Combo" class="product-image">
+                    <div class="product-details">
+                        <h2 class="product-name">Paneer Combo</h2>
+                        <div class="product-rating">
+                            <span class="stars">★★★★★</span>
+                            <span class="rating-count">(4.8)</span>
+                        </div>
+                        <p class="available-label">Available Size</p>
+                        <p class="product-weight">400 g</p>
+                        <div class="price-container">
+                            <span class="current-price">₹195</span>
+                            <span class="mrp-price">₹240</span>
+                            <span class="discount-badge">19% OFF</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 20 -->
+                <div class="product-card">
+                    <img src="images/browneggs.png" alt="Fit-n-Fresh Brown Eggs" class="product-image">
+                    <div class="product-details">
+                        <h2 class="product-name">Fit-n-Fresh Brown Eggs</h2>
+                        <div class="product-rating">
+                            <span class="stars">★★★★★</span>
+                            <span class="rating-count">(4.9)</span>
+                        </div>
+                        <p class="available-label">Available Size</p>
+                        <p class="product-weight">10 Pcs.</p>
+                        <div class="price-container">
+                            <span class="current-price">₹175</span>
+                            <span class="mrp-price">₹210</span>
+                            <span class="discount-badge">17% OFF</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 21 -->
+                <div class="product-card">
+                    <img src="images/whiteeggs.png" alt="Fit-n-Fresh White Eggs" class="product-image">
+                    <div class="product-details">
+                        <h2 class="product-name">Fit-n-Fresh White Eggs</h2>
+                        <div class="product-rating">
+                            <span class="stars">★★★★☆</span>
+                            <span class="rating-count">(4.7)</span>
+                        </div>
+                        <p class="available-label">Available Size</p>
+                        <p class="product-weight">10 Pcs.</p>
+                        <div class="price-container">
+                            <span class="current-price">₹140</span>
+                            <span class="mrp-price">₹175</span>
+                            <span class="discount-badge">20% OFF</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 22 -->
+                <div class="product-card">
+                    <img src="images/vermicompost.png" alt="Farmyard Vermicompost" class="product-image">
+                    <div class="product-details">
+                        <h2 class="product-name">Farmyard Vermicompost</h2>
+                        <div class="product-rating">
+                            <span class="stars">★★★★★</span>
+                            <span class="rating-count">(5.0)</span>
+                        </div>
+                        <p class="available-label">Available Size</p>
+                        <p class="product-weight">1 Kg</p>
+                        <div class="price-container">
+                            <span class="current-price">₹45</span>
+                            <span class="mrp-price">₹70</span>
+                            <span class="discount-badge">36% OFF</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
